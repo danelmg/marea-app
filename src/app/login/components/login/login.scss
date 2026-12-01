@@ -1,0 +1,80 @@
+/* Es la barra roja de arriba */
+.barra {
+    background-color: #a81313;
+    padding: 10px 40px;
+}
+
+/* Para la letra del logo MAREA */
+.logo {
+    font-family: 'Abril Fatface', serif;
+    margin: 0;
+}
+
+.barra .logo {
+    color: white;
+    font-size: 40px;
+}
+
+/* para centrar el cuadro */
+.contenedor {
+    display: flex;
+    justify-content: center;
+    margin-top: 80px;
+    padding: 0 20px;
+}
+
+/* El cuadro del login */
+.tarjeta {
+    background-color: #faf5f2;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    padding: 40px 50px;
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta .logo {
+    text-align: center;
+    font-size: 48px;
+}
+
+.subtitulo {
+    text-align: center;
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+label {
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+input {
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+button {
+    background-color: #dc6070;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 30px;
+    font-size: 22px;
+    font-family: 'Barlow Condensed', sans-serif;
+    margin-top: 25px;
+    align-self: flex-start;
+    cursor: pointer;
+}
+
+/* mensaje para cuando algo sale mal */
+.error {
+    color: #a81313;
+    margin-bottom: 0;
+}

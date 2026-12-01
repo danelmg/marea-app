@@ -1,0 +1,25 @@
+<!-- Es la barra de arriba -->
+<header class="barra">
+    <h1 class="logo">MAREA</h1>
+</header>
+
+<!-- El cuadro del login -->
+<!-- con ngSubmit para tambien entrar al presionar enter -->
+<div class="contenedor">
+    <form class="tarjeta" [formGroup]="formulario" (ngSubmit)="iniciarSesion()">
+        <h2 class="logo">MAREA</h2>
+        <p class="subtitulo">Sistema de ventas y corte de caja</p>
+
+        <label>Usuario</label>
+        <input type="text" formControlName="nombreUsuario" />
+
+        <label>Contraseña</label>
+        <input type="password" formControlName="password" />
+
+        @if (mensajeError() != '') {
+        <p class="error">{{ mensajeError() }}</p>
+        }
+
+        <button type="submit">Iniciar sesión</button>
+    </form>
+</div>
