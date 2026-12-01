@@ -26,4 +26,8 @@ export const routes: Routes = [
         path: 'nueva-orden',
         component: NuevaOrden,
     },
+    {
+        path: 'orden/:id',
+        component: NuevaOrden,
+    },
 ];

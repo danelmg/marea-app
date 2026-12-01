@@ -207,3 +207,78 @@ h2 {
     font-size: 20px;
     color: #555555;
 }
+
+/* texto de arriba cuando la orden ya existe */
+.orden-actual {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* el nombre ocupa el espacio que sobra */
+/* asi las cantidades y los precios quedan alineados */
+.linea-nombre {
+    flex: 1;
+}
+
+.boton-nota {
+    background: none;
+    border: none;
+    color: #0082cc;
+    font-size: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    padding: 0;
+    cursor: pointer;
+}
+
+.cantidad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+}
+
+.boton-cantidad {
+    background: none;
+    border: none;
+    font-size: 24px;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* el precio de cada linea siempre del mismo ancho */
+.importe {
+    width: 90px;
+    text-align: right;
+}
+
+/* botones de guardar y cobrar */
+.botones-orden {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.boton-guardar {
+    flex: 1;
+    background-color: #9fcbff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 22px;
+    font-family: 'Barlow Condensed', sans-serif;
+    cursor: pointer;
+}
+
+.boton-cobrar {
+    flex: 1;
+    background-color: #5ea9ff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Barlow Condensed', sans-serif;
+    cursor: pointer;
+}

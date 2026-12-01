@@ -5,7 +5,8 @@
 </header>
 
 <div class="pagina">
-    <!-- elige si es mesa o para llevar -->
+    <!-- antes de crear la orden se elige si es para mesa o para llevar -->
+    @if (ordenId() == 0) {
     <div class="tipo-orden">
         <div class="selector">
             <button [class.activo]="tipo() == 'mesa'" (click)="elegirTipo('mesa')">Mesa</button>
@@ -20,13 +21,21 @@
         </form>
         }
     </div>
+    } @else {
+    <!-- cuando la orden ya existe solo se muestra de que es -->
+    @if (tipo() == 'mesa') {
+    <p class="orden-actual">Orden #{{ ordenId() }} - Mesa {{ mesaActual() }}</p>
+    } @else {
+    <p class="orden-actual">Orden para llevar #{{ ordenId() }}</p>
+    }
+    }
 
     @if (mensajeError() != '') {
     <p class="error">{{ mensajeError() }}</p>
     }
 
     <div class="contenido">
-        <!-- lado izquierdo va el menu -->
+        <!-- lado izquierdo: el menu -->
         <div class="menu">
             <h2>MENÚ</h2>
 
@@ -54,7 +63,7 @@
             </div>
         </div>
 
-        <!-- lado derecho va el resumen de la orden -->
+        <!-- lado derecho: resumen de la orden -->
         <div class="resumen">
             <h2>RESUMEN DE ORDEN <i class="bi bi-cart3"></i></h2>
 
@@ -63,18 +72,42 @@
             } @else {
             @for (detalle of detalles(); track detalle.id) {
             <div class="linea">
-                <div>
+                <!-- nombre del producto y su nota -->
+                <div class="linea-nombre">
                     <p class="nombre-producto">{{ detalle.producto.nombre }}</p>
-                    <!-- la nota sale si tiene -->
                     @if (detalle.notas != null) {
                     <p class="nota">{{ detalle.notas }}</p>
                     }
+                    <button class="boton-nota" (click)="ponerNota(detalle)">
+                        <i class="bi bi-pencil"></i> nota
+                    </button>
                 </div>
-                <span>{{ detalle.cantidad }}x</span>
-                <span>{{ detalle.precioUnitario * detalle.cantidad | currency }}</span>
+
+                <!-- botones para cambiar la cantidad -->
+                <div class="cantidad">
+                    <button class="boton-cantidad" (click)="restar(detalle)">
+                        <i class="bi bi-dash-circle"></i>
+                    </button>
+                    <span>{{ detalle.cantidad }}</span>
+                    <button class="boton-cantidad" (click)="sumar(detalle)">
+                        <i class="bi bi-plus-circle"></i>
+                    </button>
+                </div>
+
+                <span class="importe">{{ detalle.precioUnitario * detalle.cantidad | currency }}</span>
             </div>
             }
+
             <p class="total">TOTAL: {{ total() | currency }}</p>
+
+            <!-- botones de abajo -->
+            <div class="botones-orden">
+                <button class="boton-guardar" (click)="guardarOrden()">Guardar orden</button>
+                <!-- cobrar solo lo pueden hacer el cajero y el admin -->
+                @if (puedeCobrar()) {
+                <button class="boton-cobrar" (click)="cobrarAhora()">Cobrar ahora</button>
+                }
+            </div>
             }
         </div>
     </div>
