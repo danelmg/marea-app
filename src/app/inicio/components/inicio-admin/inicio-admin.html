@@ -1,0 +1,35 @@
+<!-- barra de arriba -->
+<header class="barra">
+    <h1 class="logo">MAREA</h1>
+    <div class="barra-derecha">
+        <span class="pagina">Página: Administrador</span>
+        <button class="boton-salir" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+</header>
+
+<!-- saludo al usuario -->
+@if (usuario() != null) {
+<p class="saludo">Hola, {{ usuario()?.nombre }}</p>
+}
+
+<!-- tarjetas del menu -->
+<div class="tarjetas">
+    <a class="tarjeta" routerLink="/administracion">
+        <i class="bi bi-person-gear icono"></i>
+        <h2>Administración</h2>
+        <p>Consultar y administrar el menú, usuarios y roles</p>
+    </a>
+
+    <a class="tarjeta" routerLink="/reportes">
+        <i class="bi bi-bar-chart icono"></i>
+        <h2>Reportes</h2>
+        <p>Ventas, gastos y ganancias</p>
+    </a>
+
+    <!-- para que el admin tambien pueda tomar ordenes y cobrar -->
+    <a class="tarjeta" routerLink="/personal">
+        <i class="bi bi-shop icono"></i>
+        <h2>Ventas y caja</h2>
+        <p>Tomar órdenes, cobrar y hacer el corte</p>
+    </a>
+</div>
