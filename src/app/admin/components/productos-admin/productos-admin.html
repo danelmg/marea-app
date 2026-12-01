@@ -4,42 +4,57 @@
         <h2>Productos</h2>
         <button class="boton-verde" (click)="nuevoProducto()">Agregar producto</button>
     </div>
+    <!-- cuadros de las secciones de la carta -->
+    <!-- al picarle a uno se ven solo los productos de esa seccion -->
+    <div class="secciones">
+        @for (categoria of categorias; track categoria) {
+        <button class="cuadro-seccion" [class.seleccionado]="categoriaSeleccionada() == categoria"
+            (click)="elegirCategoria(categoria)">
+            <span class="nombre-seccion">{{ categoria }}</span>
+            <span class="cantidad">{{ contarProductos(categoria) }} productos</span>
+        </button>
+        }
+    </div>
 
     <!-- formulario para agregar o editar, solo sale si se pide -->
     @if (mostrarFormulario()) {
-    <form class="formulario" [formGroup]="formulario">
-        @if (productoIdEditar() == 0) {
-        <h3>Nuevo producto</h3>
-        } @else {
-        <h3>Editar producto</h3>
-        }
-        <label>Nombre</label>
-        <input type="text" formControlName="nombre" />
-        <label>Categoría</label>
-        <select formControlName="categoria">
-            @for (categoria of categorias; track categoria) {
-            <option [value]="categoria">{{ categoria }}</option>
+    <!-- para que el formulario salga flotando en medio -->
+    <div class="fondo-modal">
+        <form class="formulario" [formGroup]="formulario">
+            @if (productoIdEditar() == 0) {
+            <h3>Nuevo producto</h3>
+            } @else {
+            <h3>Editar producto</h3>
             }
-        </select>
+            <label>Nombre</label>
+            <input type="text" formControlName="nombre" />
+            <label>Categoría</label>
+            <select formControlName="categoria">
+                @for (categoria of categorias; track categoria) {
+                <option [value]="categoria">{{ categoria }}</option>
+                }
+            </select>
 
-        <label>Precio</label>
-        <input type="number" formControlName="precio" />
-        <label class="check">
-            <input type="checkbox" formControlName="disponible" />
-            Disponible hoy
-        </label>
+            <label>Precio</label>
+            <input type="number" formControlName="precio" />
+            <label class="check">
+                <input type="checkbox" formControlName="disponible" />
+                Disponible hoy
+            </label>
 
-        @if (mensajeError() != '') {
-        <p class="error">{{ mensajeError() }}</p>
-        }
-        <div class="botones">
-            <button type="button" class="boton-verde" (click)="guardarProducto()">Guardar</button>
-            <button type="button" class="boton-gris" (click)="cancelar()">Cancelar</button>
-        </div>
-    </form>
+            @if (mensajeError() != '') {
+            <p class="error">{{ mensajeError() }}</p>
+            }
+            <div class="botones">
+                <button type="button" class="boton-verde" (click)="guardarProducto()">Guardar</button>
+                <button type="button" class="boton-gris" (click)="cancelar()">Cancelar</button>
+            </div>
+        </form>
+    </div>
     }
 
-    <!--la tabla de productos -->
+    <!-- tabla de productos donde solo sale si eligieron una seccion -->
+    @if (categoriaSeleccionada() != '') {
     <div class="tabla-contenedor">
         <table>
             <thead>
@@ -51,7 +66,7 @@
                 </tr>
             </thead>
             <tbody>
-                @for (producto of listaProductos(); track producto.id) {
+                @for (producto of productosDeCategoria(); track producto.id) {
                 <tr>
                     <td>
                         {{ producto.nombre }}
@@ -75,4 +90,7 @@
             </tbody>
         </table>
     </div>
+    } @else {
+    <p class="aviso">Elige una sección para ver sus productos</p>
+    }
 </div>

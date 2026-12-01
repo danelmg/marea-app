@@ -28,6 +28,25 @@ export class ProductosAdmin implements OnInit {
   mostrarFormulario = signal<boolean>(false);
   productoIdEditar = signal<number>(0);
   mensajeError = signal<string>('');
+  // seccion de la carta que se esta viendo, vacio es ninguna
+  categoriaSeleccionada = signal<string>('');
+  // funcion para elegir una seccion de la carta
+  //si le pican otra vez a la misma se cierra
+  elegirCategoria(categoria: string) {
+    if (this.categoriaSeleccionada() == categoria) {
+      this.categoriaSeleccionada.set('');
+    } else {
+      this.categoriaSeleccionada.set(categoria);
+    }
+  }
+  // funcion que regresa solo los productos de la seccion elegida
+  productosDeCategoria(): IProducto[] {
+    return this.listaProductos().filter((producto) => producto.categoria == this.categoriaSeleccionada());
+  }
+  // funcion para contar cuantos productos tiene una seccion
+  contarProductos(categoria: string): number {
+    return this.listaProductos().filter((producto) => producto.categoria == categoria).length;
+  }
   formulario = this.form.group({
     nombre: [''],
     categoria: ['Tierra'],
@@ -71,6 +90,10 @@ export class ProductosAdmin implements OnInit {
   // Funcion para guardar: si el id es 0 se crea si no se edita
   guardarProducto() {
     const datos = this.formulario.getRawValue();
+    // al guardar se abre la seccion del producto para que se vea
+    if (datos.categoria != null) {
+      this.categoriaSeleccionada.set(datos.categoria);
+    }
     if (this.productoIdEditar() == 0) {
       this.http.post(this.urlProductos, datos).subscribe({
         next: () => {

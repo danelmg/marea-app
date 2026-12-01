@@ -51,10 +51,11 @@
     background-color: white;
     border-radius: 12px;
     padding: 20px;
-    margin-top: 20px;
     display: flex;
     flex-direction: column;
+    width: 90%;
     max-width: 400px;
+    box-sizing: border-box;
 }
 
 .formulario h3 {
@@ -151,4 +152,69 @@ tbody tr:hover {
     font-size: 20px;
     margin: 0 3px;
     cursor: pointer;
+}
+
+/* cuadros de las secciones de la carta */
+/* grid para los cuadros en 4 columnas */
+.secciones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.cuadro-seccion {
+    background-color: white;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    cursor: pointer;
+}
+
+.cuadro-seccion:hover {
+    background-color: #f3f9ee;
+}
+
+/* cuadro de la seccion que esta abierta */
+.cuadro-seccion.seleccionado {
+    background-color: #3e7b00;
+    color: white;
+}
+
+.nombre-seccion {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.cantidad {
+    font-size: 16px;
+}
+
+/* mensaje cuando no han elegido seccion */
+.aviso {
+    font-size: 20px;
+    text-align: center;
+    margin-top: 25px;
+    color: #555555;
+}
+
+/* fondo oscuro que tapa la pagina y centra el formulario */
+/* position fixed para que se quede en la pantalla aunque bajes */
+.fondo-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
 }
