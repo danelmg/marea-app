@@ -1,0 +1,209 @@
+/* barra azul de arriba */
+.barra {
+    background-color: #0082cc;
+    padding: 10px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Abril Fatface', serif;
+    color: white;
+    font-size: 40px;
+    margin: 0;
+}
+
+.boton-volver {
+    background-color: #9fcbff;
+    border-radius: 10px;
+    padding: 8px 25px;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    color: black;
+}
+
+.pagina {
+    padding: 25px 40px;
+}
+
+/* selector de mesa o para llevar */
+.tipo-orden {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.selector {
+    background-color: #9fcbff;
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    gap: 6px;
+}
+
+.selector button {
+    background: none;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 40px;
+    font-size: 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    color: #555555;
+    cursor: pointer;
+}
+
+/* la opcion que esta elegida */
+.selector button.activo {
+    background-color: #5ea9ff;
+    color: black;
+    font-weight: 700;
+}
+
+.numero-mesa {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+}
+
+.numero-mesa input {
+    width: 80px;
+    padding: 8px;
+    font-size: 20px;
+    border: 1px solid #b5b5b5;
+    border-radius: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+}
+
+.error {
+    color: #a81313;
+    text-align: center;
+    font-size: 20px;
+}
+
+/* menu a la izquierda y resumen a la derecha */
+.contenido {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 25px;
+    align-items: flex-start;
+}
+
+.menu {
+    flex: 2;
+    min-width: 300px;
+    background-color: #eaf3ff;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.resumen {
+    flex: 1;
+    min-width: 280px;
+    background-color: #eaf3ff;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+h2 {
+    font-size: 30px;
+    margin: 0 0 15px 0;
+}
+
+/* cuadros de las secciones */
+.secciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cuadro-seccion {
+    background-color: white;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px 20px;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Barlow Condensed', sans-serif;
+    cursor: pointer;
+}
+
+.cuadro-seccion.seleccionado {
+    background-color: #5ea9ff;
+}
+
+/* tarjetas de los productos */
+.productos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.tarjeta-producto {
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nombre-producto {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.precio {
+    font-size: 20px;
+    margin: 4px 0 0 0;
+}
+
+.boton-agregar {
+    background-color: #c2dcff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 25px;
+    font-size: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    cursor: pointer;
+}
+
+.boton-agregar:hover {
+    background-color: #a9ccff;
+}
+
+/* lineas del resumen */
+.linea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #c9d9ee;
+    font-size: 20px;
+}
+
+.nota {
+    font-size: 16px;
+    color: #555555;
+    margin: 2px 0 0 0;
+}
+
+.total {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: right;
+    margin-top: 15px;
+}
+
+.aviso {
+    font-size: 20px;
+    color: #555555;
+}

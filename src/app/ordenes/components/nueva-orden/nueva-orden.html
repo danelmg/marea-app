@@ -1,0 +1,81 @@
+<!-- barra de arriba -->
+<header class="barra">
+    <h1 class="logo">MAREA</h1>
+    <a class="boton-volver" routerLink="/personal">Volver</a>
+</header>
+
+<div class="pagina">
+    <!-- elige si es mesa o para llevar -->
+    <div class="tipo-orden">
+        <div class="selector">
+            <button [class.activo]="tipo() == 'mesa'" (click)="elegirTipo('mesa')">Mesa</button>
+            <button [class.activo]="tipo() == 'llevar'" (click)="elegirTipo('llevar')">Para llevar</button>
+        </div>
+
+        <!-- numero de mesa, solo si es de mesa -->
+        @if (tipo() == 'mesa') {
+        <form class="numero-mesa" [formGroup]="formulario">
+            <label>Número de mesa</label>
+            <input type="number" min="1" formControlName="mesa" />
+        </form>
+        }
+    </div>
+
+    @if (mensajeError() != '') {
+    <p class="error">{{ mensajeError() }}</p>
+    }
+
+    <div class="contenido">
+        <!-- lado izquierdo va el menu -->
+        <div class="menu">
+            <h2>MENÚ</h2>
+
+            <!-- cuadros de las secciones de la carta -->
+            <div class="secciones">
+                @for (categoria of categorias; track categoria) {
+                <button class="cuadro-seccion" [class.seleccionado]="categoriaSeleccionada() == categoria"
+                    (click)="elegirCategoria(categoria)">
+                    {{ categoria }}
+                </button>
+                }
+            </div>
+
+            <!-- productos de la seccion elegida -->
+            <div class="productos">
+                @for (producto of productosDeCategoria(); track producto.id) {
+                <div class="tarjeta-producto">
+                    <div>
+                        <p class="nombre-producto">{{ producto.nombre }}</p>
+                        <p class="precio">{{ producto.precio | currency }}</p>
+                    </div>
+                    <button class="boton-agregar" (click)="agregarProducto(producto)">Agregar</button>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- lado derecho va el resumen de la orden -->
+        <div class="resumen">
+            <h2>RESUMEN DE ORDEN <i class="bi bi-cart3"></i></h2>
+
+            @if (detalles().length == 0) {
+            <p class="aviso">Agrega productos para empezar la orden</p>
+            } @else {
+            @for (detalle of detalles(); track detalle.id) {
+            <div class="linea">
+                <div>
+                    <p class="nombre-producto">{{ detalle.producto.nombre }}</p>
+                    <!-- la nota sale si tiene -->
+                    @if (detalle.notas != null) {
+                    <p class="nota">{{ detalle.notas }}</p>
+                    }
+                </div>
+                <span>{{ detalle.cantidad }}x</span>
+                <span>{{ detalle.precioUnitario * detalle.cantidad | currency }}</span>
+            </div>
+            }
+            <p class="total">TOTAL: {{ total() | currency }}</p>
+            }
+        </div>
+    </div>
+</div>

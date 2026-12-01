@@ -3,6 +3,7 @@ import { Login } from './login/components/login/login';
 import { InicioPersonal } from './inicio/components/inicio-personal/inicio-personal';
 import { InicioAdmin } from './inicio/components/inicio-admin/inicio-admin';
 import { Administracion } from './admin/components/administracion/administracion';
+import { NuevaOrden } from './ordenes/components/nueva-orden/nueva-orden';
 
 export const routes: Routes = [
     {
@@ -20,5 +21,9 @@ export const routes: Routes = [
     {
         path: 'administracion',
         component: Administracion,
+    },
+    {
+        path: 'nueva-orden',
+        component: NuevaOrden,
     },
 ];
