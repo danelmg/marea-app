@@ -1,0 +1,75 @@
+<div class="seccion">
+    <!-- el titulo y boton de agregar -->
+    <div class="encabezado">
+        <h2>Usuarios</h2>
+        <button class="boton-verde" (click)="nuevoUsuario()">Agregar usuario</button>
+    </div>
+
+    <!-- formulario para agregar o editar solo sale si se pide -->
+    @if (mostrarFormulario()) {
+    <form class="formulario" [formGroup]="formulario">
+        @if (usuarioIdEditar() == 0) {
+        <h3>Nuevo usuario</h3>
+        } @else {
+        <h3>Editar usuario</h3>
+        }
+        <label>Nombre</label>
+        <input type="text" formControlName="nombre" />
+
+        <label>Usuario para iniciar sesión</label>
+        <input type="text" formControlName="nombreUsuario" />
+
+        <label>Contraseña</label>
+        <input type="password" formControlName="password" />
+        @if (usuarioIdEditar() != 0) {
+        <small>Déjala vacía para no cambiarla</small>
+        }
+        <label>Rol</label>
+        <select formControlName="rol">
+            @for (rol of roles; track rol) {
+            <option [value]="rol">{{ rol }}</option>
+            }
+        </select>
+
+        @if (mensajeError() != '') {
+        <p class="error">{{ mensajeError() }}</p>
+        }
+
+        <div class="botones">
+            <button type="button" class="boton-verde" (click)="guardarUsuario()">Guardar</button>
+            <button type="button" class="boton-gris" (click)="cancelar()">Cancelar</button>
+        </div>
+    </form>
+    }
+
+    <!-- tabla de usuarios -->
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (usuario of listaUsuarios(); track usuario.id) {
+                <tr>
+                    <td>{{ usuario.nombre }}</td>
+                    <td>{{ usuario.nombreUsuario }}</td>
+                    <td>{{ usuario.rol }}</td>
+                    <td>
+                        <button class="boton-icono" (click)="editarUsuario(usuario)">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="boton-icono" (click)="eliminarUsuario(usuario.id)">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

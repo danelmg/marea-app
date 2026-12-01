@@ -2,9 +2,10 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { IUsuario } from '../../../login/models/IUsuario';
 import { ProductosAdmin } from '../productos-admin/productos-admin';
+import { UsuariosAdmin } from '../usuarios-admin/usuarios-admin';
 
 @Component({
-  imports: [RouterLink, ProductosAdmin],
+  imports: [RouterLink, ProductosAdmin, UsuariosAdmin],
   selector: 'app-administracion',
   styleUrl: './administracion.scss',
   templateUrl: './administracion.html',
