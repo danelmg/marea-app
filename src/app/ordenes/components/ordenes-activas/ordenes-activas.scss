@@ -1,0 +1,212 @@
+/* barra azul de arriba */
+.barra {
+    background-color: #0082cc;
+    padding: 10px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Abril Fatface', serif;
+    color: white;
+    font-size: 40px;
+    margin: 0;
+}
+
+.boton-volver {
+    background-color: #9fcbff;
+    border-radius: 10px;
+    padding: 8px 25px;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    color: black;
+}
+
+/* lista a la izquierda y panel de pago a la derecha */
+/* en celular se ponen uno abajo del otro */
+.contenido {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 25px 40px;
+    align-items: flex-start;
+}
+
+.lista {
+    flex: 3;
+    min-width: 300px;
+}
+
+.panel-pago {
+    flex: 2;
+    min-width: 280px;
+    background-color: #eaf3ff;
+    border-radius: 16px;
+    padding: 20px 25px;
+}
+
+h2 {
+    font-size: 36px;
+    margin: 0 0 15px 0;
+}
+
+/* tarjeta de cada orden */
+.tarjeta-orden {
+    background-color: #eaf3ff;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    padding: 15px 25px;
+    margin-bottom: 15px;
+}
+
+/* la orden que se esta cobrando se marca con un borde azul */
+.tarjeta-orden.elegida {
+    outline: 3px solid #5ea9ff;
+}
+
+.datos-orden {
+    display: flex;
+    justify-content: space-between;
+}
+
+.datos-orden h3 {
+    font-size: 28px;
+    margin: 0;
+}
+
+.fecha {
+    font-size: 16px;
+    margin: 2px 0 0 0;
+}
+
+.totales {
+    text-align: right;
+}
+
+.totales p {
+    margin: 0;
+    font-size: 18px;
+}
+
+.totales .total {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* botones de editar, cobrar y eliminar */
+.botones {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.botones button {
+    flex: 1;
+    background-color: #9fcbff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    cursor: pointer;
+}
+
+.botones button:hover {
+    background-color: #7fb8ff;
+}
+
+/* que orden se esta cobrando */
+.orden-cobrar {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+}
+
+/*  de efectivo y tarjeta */
+.pestanas {
+    display: flex;
+    gap: 6px;
+    background-color: #9fcbff;
+    border-radius: 12px;
+    padding: 6px;
+}
+
+.pestanas button {
+    flex: 1;
+    background: none;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 22px;
+    font-family: 'Barlow Condensed', sans-serif;
+    color: #555555;
+    cursor: pointer;
+}
+
+.pestanas button.activo {
+    background-color: white;
+    color: black;
+    font-weight: 700;
+}
+
+.detalle-pago {
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+.detalle-pago p {
+    margin: 10px 0;
+}
+
+.detalle-pago label {
+    display: block;
+}
+
+.detalle-pago input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    font-size: 22px;
+    border: 1px solid #b5b5b5;
+    border-radius: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    margin-top: 5px;
+}
+
+.total-terminal {
+    font-weight: 700;
+    font-size: 24px;
+}
+
+.boton-confirmar {
+    width: 100%;
+    background-color: #5ea9ff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 24px;
+    font-weight: 700;
+    font-family: 'Barlow Condensed', sans-serif;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.aviso {
+    font-size: 20px;
+    color: #555555;
+}
+
+.error {
+    color: #a81313;
+    font-size: 18px;
+}
+
+/* mensaje verde cuando se cobra bien */
+.exito {
+    background-color: #c1edb1;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 20px;
+}

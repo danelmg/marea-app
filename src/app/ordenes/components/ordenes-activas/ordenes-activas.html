@@ -1,0 +1,97 @@
+<!-- barra de arriba -->
+<header class="barra">
+    <h1 class="logo">MAREA</h1>
+    <a class="boton-volver" routerLink="/personal">Volver</a>
+</header>
+
+<div class="contenido">
+    <!-- lado izquierdo: lista de ordenes abiertas -->
+    <div class="lista">
+        <h2>Órdenes activas</h2>
+
+        <!-- mensaje cuando se cobra una orden -->
+        @if (mensajeExito() != '') {
+        <p class="exito">{{ mensajeExito() }}</p>
+        }
+
+        @if (listaOrdenes().length == 0) {
+        <p class="aviso">No hay órdenes activas</p>
+        }
+
+        @for (orden of listaOrdenes(); track orden.id) {
+        <div class="tarjeta-orden" [class.elegida]="ordenACobrar()?.id == orden.id">
+            <div class="datos-orden">
+                <div>
+                    @if (orden.tipo == 'mesa') {
+                    <h3>Mesa {{ orden.mesa }}</h3>
+                    } @else {
+                    <h3>Para llevar #{{ orden.id }}</h3>
+                    }
+                    <!-- se le agrega la Z para que tome la hora como utc y la pase a la de mexico -->
+                    <p class="fecha">{{ orden.creadaEn + 'Z' | date: 'dd/MM/yyyy HH:mm' }} hrs.</p>
+                </div>
+                <div class="totales">
+                    <p>{{ orden.items }} @if (orden.items == 1) { producto } @else { productos }</p>
+                    <p class="total">Total: {{ orden.total | currency }}</p>
+                </div>
+            </div>
+
+            <div class="botones">
+                <button (click)="editarOrden(orden.id)"><i class="bi bi-pencil"></i> Editar</button>
+                <!-- cobrar solo lo ven el cajero y el admin -->
+                @if (puedeCobrar()) {
+                <button (click)="elegirOrdenACobrar(orden)"><i class="bi bi-currency-dollar"></i> Cobrar</button>
+                }
+                <button (click)="eliminarOrden(orden.id)"><i class="bi bi-trash"></i> Eliminar</button>
+            </div>
+        </div>
+        }
+    </div>
+
+    <!-- lado derecho: panel de pago solo para cajero y admin -->
+    @if (puedeCobrar()) {
+    <div class="panel-pago">
+        <h2>Panel de pago</h2>
+
+        @if (ordenACobrar() == null) {
+        <p class="aviso">Elige una orden y dale "Cobrar"</p>
+        } @else {
+        <!-- que orden se esta cobrando -->
+        @if (ordenACobrar()?.tipo == 'mesa') {
+        <p class="orden-cobrar">Cobrando: Mesa {{ ordenACobrar()?.mesa }}</p>
+        } @else {
+        <p class="orden-cobrar">Cobrando: Para llevar #{{ ordenACobrar()?.id }}</p>
+        }
+
+        <!-- vistas de efectivo y tarjeta -->
+        <div class="pestanas">
+            <button [class.activo]="metodo() == 'efectivo'" (click)="elegirMetodo('efectivo')">Efectivo</button>
+            <button [class.activo]="metodo() == 'tarjeta'" (click)="elegirMetodo('tarjeta')">Tarjeta</button>
+        </div>
+
+        @if (metodo() == 'efectivo') {
+        <div class="detalle-pago">
+            <p>Total a cobrar: <strong>{{ ordenACobrar()?.total | currency }}</strong></p>
+            <form [formGroup]="formulario">
+                <label>Monto recibido:</label>
+                <input type="number" formControlName="montoRecibido" />
+            </form>
+            <p>Cambio a entregar: <strong>{{ cambio() | currency }}</strong></p>
+        </div>
+        } @else {
+        <div class="detalle-pago">
+            <p>Subtotal: {{ ordenACobrar()?.total | currency }}</p>
+            <p>Recargo terminal (3%): {{ recargo() | currency }}</p>
+            <p class="total-terminal">Total en terminal: {{ totalTarjeta() | currency }}</p>
+        </div>
+        }
+
+        @if (mensajeError() != '') {
+        <p class="error">{{ mensajeError() }}</p>
+        }
+
+        <button class="boton-confirmar" (click)="confirmarPago()">Confirmar pago</button>
+        }
+    </div>
+    }
+</div>

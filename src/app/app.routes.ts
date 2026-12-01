@@ -4,6 +4,7 @@ import { InicioPersonal } from './inicio/components/inicio-personal/inicio-perso
 import { InicioAdmin } from './inicio/components/inicio-admin/inicio-admin';
 import { Administracion } from './admin/components/administracion/administracion';
 import { NuevaOrden } from './ordenes/components/nueva-orden/nueva-orden';
+import { OrdenesActivas } from './ordenes/components/ordenes-activas/ordenes-activas';
 
 export const routes: Routes = [
     {
@@ -30,4 +31,9 @@ export const routes: Routes = [
         path: 'orden/:id',
         component: NuevaOrden,
     },
+    {
+        path: 'ordenes-activas',
+        component: OrdenesActivas,
+    },
+
 ];
