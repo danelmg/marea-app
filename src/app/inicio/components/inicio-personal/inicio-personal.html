@@ -1,0 +1,37 @@
+<!-- barra de arriba -->
+<header class="barra">
+    <h1 class="logo">MAREA</h1>
+    <div class="barra-derecha">
+        <span class="pagina">Página: Personal</span>
+        <button class="boton-salir" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+</header>
+
+<!-- saludo al usuario -->
+@if (usuario() != null) {
+<p class="saludo">Hola, {{ usuario()?.nombre }}</p>
+}
+
+<!-- tarjetas del menu -->
+<div class="tarjetas">
+    <a class="tarjeta" routerLink="/nueva-orden">
+        <i class="bi bi-plus-circle icono"></i>
+        <h2>Nueva orden</h2>
+        <p>Crear una orden para mesa o para llevar</p>
+    </a>
+
+    <a class="tarjeta" routerLink="/ordenes-activas">
+        <i class="bi bi-receipt icono"></i>
+        <h2>Órdenes activas</h2>
+        <p>Ver y editar órdenes en proceso</p>
+    </a>
+
+    <!-- la caja que solo la ven el cajero y el admin -->
+    @if (puedeVerCaja()) {
+    <a class="tarjeta" routerLink="/caja">
+        <i class="bi bi-cash-stack icono"></i>
+        <h2>Caja y corte</h2>
+        <p>Apertura de caja, registrar retiros y hacer el corte</p>
+    </a>
+    }
+</div>
