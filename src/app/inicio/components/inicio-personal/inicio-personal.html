@@ -3,6 +3,10 @@
     <h1 class="logo">MAREA</h1>
     <div class="barra-derecha">
         <span class="pagina">Página: Personal</span>
+        <!--boton para regresar a su pagina -->
+        @if (usuario()?.rol == 'admin') {
+        <a class="boton-salir" routerLink="/admin">Volver</a>
+        }
         <button class="boton-salir" (click)="cerrarSesion()">Cerrar sesión</button>
     </div>
 </header>
