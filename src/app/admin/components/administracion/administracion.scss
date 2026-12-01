@@ -1,0 +1,40 @@
+/* barra verde de arriba */
+.barra {
+    background-color: #007c0f;
+    padding: 10px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-family: 'Abril Fatface', serif;
+    color: white;
+    font-size: 40px;
+    margin: 0;
+}
+
+.boton-volver {
+    background-color: #c1edb1;
+    border-radius: 10px;
+    padding: 8px 25px;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    color: black;
+}
+
+/* productos a la izquierda y usuarios a la derecha */
+.contenido {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 40px;
+}
+
+/* la seccion de productos es mas ancha que la de usuarios */
+app-productos-admin {
+    flex: 2;
+    min-width: 300px;
+}

@@ -1,0 +1,78 @@
+<div class="seccion">
+    <!--para el titulo y boton de agregar -->
+    <div class="encabezado">
+        <h2>Productos</h2>
+        <button class="boton-verde" (click)="nuevoProducto()">Agregar producto</button>
+    </div>
+
+    <!-- formulario para agregar o editar, solo sale si se pide -->
+    @if (mostrarFormulario()) {
+    <form class="formulario" [formGroup]="formulario">
+        @if (productoIdEditar() == 0) {
+        <h3>Nuevo producto</h3>
+        } @else {
+        <h3>Editar producto</h3>
+        }
+        <label>Nombre</label>
+        <input type="text" formControlName="nombre" />
+        <label>Categoría</label>
+        <select formControlName="categoria">
+            @for (categoria of categorias; track categoria) {
+            <option [value]="categoria">{{ categoria }}</option>
+            }
+        </select>
+
+        <label>Precio</label>
+        <input type="number" formControlName="precio" />
+        <label class="check">
+            <input type="checkbox" formControlName="disponible" />
+            Disponible hoy
+        </label>
+
+        @if (mensajeError() != '') {
+        <p class="error">{{ mensajeError() }}</p>
+        }
+        <div class="botones">
+            <button type="button" class="boton-verde" (click)="guardarProducto()">Guardar</button>
+            <button type="button" class="boton-gris" (click)="cancelar()">Cancelar</button>
+        </div>
+    </form>
+    }
+
+    <!--la tabla de productos -->
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (producto of listaProductos(); track producto.id) {
+                <tr>
+                    <td>
+                        {{ producto.nombre }}
+                        <!-- aviso si se acabo -->
+                        @if (producto.disponible == false) {
+                        <span class="agotado">(agotado)</span>
+                        }
+                    </td>
+                    <td>{{ producto.categoria }}</td>
+                    <td>{{ producto.precio | currency }}</td>
+                    <td>
+                        <button class="boton-icono" (click)="editarProducto(producto)">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="boton-icono" (click)="eliminarProducto(producto.id)">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

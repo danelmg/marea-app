@@ -1,0 +1,154 @@
+/* cuadro de la seccion */
+.seccion {
+    background-color: #eaf4d3;
+    border-radius: 16px;
+    padding: 25px 30px;
+}
+
+/* titulo y boton de agregar en la misma linea */
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.encabezado h2 {
+    font-size: 44px;
+    margin: 0;
+}
+
+.boton-verde {
+    background-color: #3e7b00;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 25px;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: 'Barlow Condensed', sans-serif;
+    cursor: pointer;
+}
+
+/* color al pasar el mouse por el boton */
+.boton-verde:hover {
+    background-color: #2f5e00;
+}
+
+.boton-gris {
+    background-color: #dddddd;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 25px;
+    font-size: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    cursor: pointer;
+}
+
+/* formulario para agregar o editar */
+.formulario {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+
+.formulario h3 {
+    font-size: 26px;
+    margin: 0 0 10px 0;
+}
+
+.formulario label {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.formulario input,
+.formulario select {
+    border: 1px solid #b5b5b5;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 18px;
+    font-family: 'Barlow Condensed', sans-serif;
+    margin-top: 4px;
+}
+
+/* checkbox que va al lado del texto */
+.formulario .check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.formulario .check input {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+}
+
+.botones {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.error {
+    color: #a81313;
+    margin-bottom: 0;
+}
+
+/* en celular la tabla se puede mover de lado */
+.tabla-contenedor {
+    overflow-x: auto;
+    margin-top: 25px;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    font-size: 20px;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1px solid #e2e2e2;
+}
+
+th {
+    background-color: #c1edb1;
+    font-size: 22px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* se marca la fila al pasar el mouse */
+tbody tr:hover {
+    background-color: #f3f9ee;
+}
+
+.agotado {
+    color: #a81313;
+    font-size: 16px;
+}
+
+/* botones de editar y eliminar */
+.boton-icono {
+    background-color: #3e7b00;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 20px;
+    margin: 0 3px;
+    cursor: pointer;
+}
