@@ -1,0 +1,80 @@
+<!-- barra de arriba -->
+<header class="barra">
+    <h1 class="logo">MAREA - Reportes</h1>
+    <a class="boton-volver" routerLink="/admin">Volver</a>
+</header>
+
+<div class="pagina">
+    <!-- titulo y botones del periodo -->
+    <div class="encabezado">
+        <h2>Reportes</h2>
+        <div class="selector">
+            <button [class.activo]="periodo() == 'dia'" (click)="cargarReporte('dia')">Día</button>
+            <button [class.activo]="periodo() == 'semana'" (click)="cargarReporte('semana')">Semana</button>
+            <button [class.activo]="periodo() == 'mes'" (click)="cargarReporte('mes')">Mes</button>
+            <button [class.activo]="periodo() == 'anio'" (click)="cargarReporte('anio')">Año</button>
+        </div>
+    </div>
+
+    @if (reporte() != null) {
+    <p class="desde">
+        Desde el {{ reporte()?.desde | date: 'dd/MM/yyyy' : 'UTC' }} - {{ reporte()?.numeroOrdenes }} órdenes cobradas
+    </p>
+
+    <!-- resumen general -->
+    <div class="tarjetas">
+        <div class="tarjeta">
+            <p class="titulo">Total vendido</p>
+            <p class="cantidad">{{ reporte()?.totalVendido | currency }}</p>
+        </div>
+        <div class="tarjeta">
+            <p class="titulo">Gastos / Retiros</p>
+            <p class="cantidad">{{ reporte()?.totalRetiros | currency }}</p>
+        </div>
+        <div class="tarjeta">
+            <p class="titulo">Ganancia aproximada</p>
+            <p class="cantidad">{{ reporte()?.gananciaAproximada | currency }}</p>
+        </div>
+    </div>
+
+    <!-- detalle por la forma de pago -->
+    <div class="tarjetas">
+        <div class="tarjeta detalle">
+            <h3>Cobros en efectivo</h3>
+            <div class="renglon">
+                <span>Ventas:</span>
+                <span>{{ reporte()?.ventasEfectivo | currency }}</span>
+            </div>
+            <div class="renglon">
+                <span>(-) Retiros:</span>
+                <span>{{ reporte()?.totalRetiros | currency }}</span>
+            </div>
+            <div class="renglon total">
+                <span>Efectivo neto:</span>
+                <span>{{ efectivoNeto() | currency }}</span>
+            </div>
+        </div>
+
+        <div class="tarjeta detalle">
+            <h3>Cobros con tarjeta</h3>
+            <div class="renglon">
+                <span>Ventas:</span>
+                <span>{{ reporte()?.ventasTarjeta | currency }}</span>
+            </div>
+            <div class="renglon">
+                <span>Recargo terminal (3%):</span>
+                <span>{{ reporte()?.recargosTarjeta | currency }}</span>
+            </div>
+            <div class="renglon total">
+                <span>Total cobrado:</span>
+                <span>{{ reporte()?.totalCobradoTarjeta | currency }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- aviso de por que la ganancia es aproximada -->
+    <p class="nota">
+        La ganancia es aproximada: solo se restan los gastos que salieron de la caja, no incluye inventario ni nómina
+    </p>
+    }
+</div>

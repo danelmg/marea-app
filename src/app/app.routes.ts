@@ -6,6 +6,7 @@ import { Administracion } from './admin/components/administracion/administracion
 import { NuevaOrden } from './ordenes/components/nueva-orden/nueva-orden';
 import { OrdenesActivas } from './ordenes/components/ordenes-activas/ordenes-activas';
 import { CajaCorte } from './caja/components/caja-corte/caja-corte';
+import { Reportes } from './admin/components/reportes/reportes';
 
 export const routes: Routes = [
     {
@@ -39,6 +40,10 @@ export const routes: Routes = [
     {
         path: 'caja',
         component: CajaCorte,
+    },
+    {
+        path: 'reportes',
+        component: Reportes,
     },
 
 ];

@@ -1,0 +1,131 @@
+/* barra verde de arriba */
+.barra {
+    background-color: #007c0f;
+    padding: 10px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-family: 'Abril Fatface', serif;
+    color: white;
+    font-size: 40px;
+    margin: 0;
+}
+
+.boton-volver {
+    background-color: #c1edb1;
+    border-radius: 10px;
+    padding: 8px 25px;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    color: black;
+}
+
+.pagina {
+    padding: 25px 40px;
+}
+
+/* titulo y botones en la misma linea */
+.encabezado {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.encabezado h2 {
+    font-size: 44px;
+    margin: 0;
+}
+
+/* botones de dia, semana, mes y año */
+.selector {
+    background-color: #c1edb1;
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    gap: 6px;
+}
+
+.selector button {
+    background: none;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 25px;
+    font-size: 22px;
+    font-family: 'Barlow Condensed', sans-serif;
+    color: #3e7b00;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* el periodo elegido */
+.selector button.activo {
+    background-color: #3e7b00;
+    color: white;
+}
+
+.desde {
+    font-size: 20px;
+    color: #555555;
+}
+
+/* tarjetas en celular se acomodan una abajo de otra */
+.tarjetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.tarjeta {
+    flex: 1;
+    min-width: 220px;
+    background-color: #eaf4d3;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    padding: 20px 25px;
+}
+
+.titulo {
+    font-size: 24px;
+    margin: 0;
+}
+
+.cantidad {
+    font-size: 44px;
+    font-weight: 700;
+    text-align: center;
+    margin: 15px 0 5px 0;
+}
+
+/* tarjetas de efectivo y tarjeta */
+.detalle h3 {
+    font-size: 28px;
+    margin: 0 0 10px 0;
+}
+
+.renglon {
+    display: flex;
+    justify-content: space-between;
+    font-size: 22px;
+    padding: 6px 0;
+}
+
+.renglon.total {
+    font-weight: 700;
+    font-size: 26px;
+    border-top: 1px solid #b9cf9a;
+    margin-top: 6px;
+    padding-top: 10px;
+}
+
+.nota {
+    font-size: 18px;
+    color: #555555;
+    margin-top: 25px;
+}
