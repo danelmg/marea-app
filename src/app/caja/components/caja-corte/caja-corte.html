@@ -1,0 +1,140 @@
+<header class="barra">
+    <h1 class="logo">MAREA</h1>
+    <a class="boton-volver" routerLink="/personal">Volver</a>
+</header>
+
+@if (mensajeError() != '') {
+<p class="error">{{ mensajeError() }}</p>
+}
+
+<div class="contenido">
+    <!-- lado izquierdo: apertura y retiros -->
+    <div class="columna">
+        <h2>Apertura y movimientos</h2>
+
+        @if (caja() == null) {
+        <!-- si no hay caja abierta se abre con el fondo inicial -->
+        <div class="tarjeta">
+            <h3>Fondo inicial</h3>
+            <p class="aviso">La caja está cerrada. Para empezar el turno escribe con cuánto dinero se abre.</p>
+            <form class="fila" [formGroup]="formularioFondo">
+                <label>Fondo inicial:</label>
+                <input type="number" formControlName="fondoInicial" />
+                <button type="button" class="boton-azul" (click)="abrirCaja()">Abrir caja</button>
+            </form>
+        </div>
+        } @else {
+        <!-- datos del turno abierto -->
+        <div class="tarjeta">
+            <h3>Caja abierta</h3>
+            <p>Abierta el {{ fechaLocal(caja()?.abiertaEn) | date: 'dd/MM/yyyy' }} a las
+                {{ fechaLocal(caja()?.abiertaEn) | date: 'HH:mm' }} hrs.</p>
+            <p>Fondo inicial: <strong>{{ caja()?.fondoInicial | currency }}</strong></p>
+        </div>
+
+        <!-- retiros de efectivo -->
+        <div class="tarjeta">
+            <h3>Retiros de efectivo</h3>
+            <form class="formulario-retiro" [formGroup]="formularioRetiro">
+                <label>Concepto:</label>
+                <input type="text" formControlName="concepto" placeholder="Ejemplo: hielo, bolillo" />
+                <label>Monto del retiro:</label>
+                <input type="number" formControlName="monto" />
+                <button type="button" class="boton-azul" (click)="registrarRetiro()">Registrar retiro</button>
+            </form>
+
+            <h4>Retiros de este turno</h4>
+            @if (retiros().length == 0) {
+            <p class="aviso">Todavía no hay retiros</p>
+            }
+            @for (retiro of retiros(); track retiro.id) {
+            <div class="retiro">
+                <span>{{ fechaLocal(retiro.creadoEn) | date: 'HH:mm' }} hrs. - {{ retiro.concepto }}</span>
+                <span>{{ retiro.monto | currency }}</span>
+            </div>
+            }
+            <p class="total-retiros">Total retirado: {{ totalRetiros() | currency }}</p>
+        </div>
+        }
+    </div>
+
+    <!-- lado derecho: cierre de caja -->
+    <div class="columna">
+        <h2>Cierre de caja</h2>
+
+        <!-- el conteo solo sale si hay caja abierta -->
+        @if (caja() != null) {
+        <div class="tarjeta">
+            <h3>Conteo de efectivo</h3>
+            <form class="formulario-retiro" [formGroup]="formularioCierre">
+                <label>Efectivo contado (total en caja):</label>
+                <input type="number" formControlName="efectivoContado" />
+                <button type="button" class="boton-azul" (click)="cerrarCaja()">Confirmar y cerrar</button>
+            </form>
+        </div>
+        }
+
+        <!-- resumen que sale despues de cerrar -->
+        @if (corte() != null) {
+        <div class="tarjeta">
+            <h3>Resumen de cierre</h3>
+            <table>
+                <tr>
+                    <td>Fondo inicial</td>
+                    <td>{{ corte()?.fondoInicial | currency }}</td>
+                </tr>
+                <tr>
+                    <td>Ventas en efectivo</td>
+                    <td>{{ corte()?.ventasEfectivo | currency }}</td>
+                </tr>
+                <tr>
+                    <td>(-) Retiros totales</td>
+                    <td>{{ corte()?.totalRetiros | currency }}</td>
+                </tr>
+                <tr class="fila-total">
+                    <td>= Efectivo esperado</td>
+                    <td>{{ corte()?.efectivoEsperado | currency }}</td>
+                </tr>
+                <tr>
+                    <td>Efectivo contado</td>
+                    <td>{{ corte()?.efectivoContado | currency }}</td>
+                </tr>
+                <tr class="fila-total">
+                    <td>Diferencia</td>
+                    <td>{{ corte()?.diferencia | currency }}</td>
+                </tr>
+            </table>
+
+            <!-- aviso segun la diferencia -->
+            @if (diferencia() < 0) { <p class="faltante">Falta dinero en la caja</p>
+                } @else if (diferencia() > 0) {
+                <p class="sobrante">Sobra dinero en la caja</p>
+                } @else {
+                <p class="cuadra">La caja cuadra</p>
+                }
+
+                <h4>Ventas con tarjeta (van al banco)</h4>
+                <table>
+                    <tr>
+                        <td>Total cobrado con tarjeta</td>
+                        <td>{{ corte()?.totalTarjeta | currency }}</td>
+                    </tr>
+                    <tr>
+                        <td>Comisión de la terminal (3%)</td>
+                        <td>{{ corte()?.recargosTarjeta | currency }}</td>
+                    </tr>
+                    <tr class="fila-total">
+                        <td>Neto al banco</td>
+                        <td>{{ corte()?.ventasTarjeta | currency }}</td>
+                    </tr>
+                </table>
+
+                <p class="ventas-totales">Ventas totales del turno: {{ corte()?.ventasTotales | currency }}</p>
+        </div>
+        }
+
+        @if (caja() == null && corte() == null) {
+        <p class="aviso">Primero hay que abrir la caja</p>
+        }
+    </div>
+</div>
