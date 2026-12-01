@@ -1,59 +1,29 @@
-# MareaApp
+# marea-app
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.7.
+Esta es la parte visual de MAREA hecha en Angular, aquí el mesero toma las órdenes, el cajero las cobra y hace el corte, y el admin maneja la carta, los usuarios y ve los reportes.
 
-## Development server
+Fue elaborado por Danna Castillo y Dulce Martínez como proyecto final de programación web.
 
-To start a local development server, run:
+Se conecta a nuestra API [MareaApi](https://github.com/danelmg/MareaApi).
 
-```bash
-ng serve
-```
+## Qué usamos
+- Angular 22
+- SCSS para los estilos
+- Bootstrap Icons para los íconos
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Cómo correrlo
+1. Tener la API corriendo.
+2. Abrir la carpeta en VS Code y poner `npm install`.
+3. Poner `ng serve`.
+4. Abrir `http://localhost:4200` en el navegador.
 
-## Code scaffolding
+## Pantallas
+- Login: dependiendo de tu rol te manda a tu página.
+- Nueva orden: se elige mesa o para llevar y se agregan los productos. Cada producto puede llevar una nota (rojo, res, etc).
+- Órdenes activas: aquí se editan, se eliminan o se cobran las órdenes.
+- Caja y corte: abrir la caja, registrar retiros y hacer el corte. Solo la ven el cajero y el admin.
+- Administración: agregar, editar y eliminar productos y usuarios.
+- Reportes: ventas, gastos y ganancia por día, semana, mes y año.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Notas
+- La carta sale por secciones (Tierra, Mar, Bebidas, etc.) para que no saliera una lista enorme con todo.
