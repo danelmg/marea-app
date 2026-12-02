@@ -1,6 +1,6 @@
 # marea-app
 
-Esta es la parte visual de MAREA hecha en Angular, aquí el mesero toma las órdenes, el cajero las cobra y hace el corte, y el admin maneja la carta, los usuarios,ve los reportes,etc.
+Esta es la parte visual de MAREA hecha en Angular, aquí el mesero toma las órdenes, el cajero las cobra y hace el corte, y el admin maneja la carta, los usuarios, ve los reportes, etc.
 
 Fue elaborado por Danna Castillo y Dulce Martínez como proyecto final de programación web.
 
