@@ -180,3 +180,43 @@ td:last-child {
     text-align: center;
     margin: 15px 0 0 0;
 }
+
+/* lista de ordenes cobradas */
+.orden-cobrada {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #c2dcff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+}
+
+/* el texto ocupa el espacio y el total con el boton quedan a la derecha */
+.orden-cobrada span:first-child {
+    flex: 1;
+}
+
+/* boton rojo para cancelar */
+.boton-cancelar {
+    background-color: #a81313;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 15px;
+    font-size: 18px;
+    font-family: 'Barlow Condensed', sans-serif;
+    cursor: pointer;
+}
+
+.boton-cancelar:hover {
+    background-color: #8a0f0f;
+}
+
+/* mensaje cuando se cancela una orden */
+.exito {
+    color: #007c0f;
+    font-size: 20px;
+    text-align: center;
+    margin: 15px 0 0 0;
+}

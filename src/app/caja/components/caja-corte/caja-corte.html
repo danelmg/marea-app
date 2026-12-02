@@ -6,6 +6,9 @@
 @if (mensajeError() != '') {
 <p class="error">{{ mensajeError() }}</p>
 }
+@if (mensajeExito() != '') {
+<p class="exito">{{ mensajeExito() }}</p>
+}
 
 <div class="contenido">
     <!-- lado izquierdo: apertura y retiros -->
@@ -55,6 +58,32 @@
             }
             <p class="total-retiros">Total retirado: {{ totalRetiros() | currency }}</p>
         </div>
+        <!-- ordenes cobradas, solo el admin las ve para poder cancelarlas -->
+        @if (usuario()?.rol == 'admin') {
+        <div class="tarjeta">
+            <h3>Órdenes cobradas del turno</h3>
+            <p class="aviso">Si una orden se cobró mal, cancélala para que no cuente en el corte.</p>
+            @if (ordenesCobradas().length == 0) {
+            <p class="aviso">Todavía no hay órdenes cobradas</p>
+            }
+            @for (orden of ordenesCobradas(); track orden.id) {
+            <div class="orden-cobrada">
+                <span>
+                    @if (orden.tipo == 'mesa') {
+                    Mesa {{ orden.mesa }}
+                    } @else {
+                    Para llevar #{{ orden.id }}
+                    }
+                    - {{ fechaLocal(orden.cobradoEn) | date: 'HH:mm' }} hrs. - {{ orden.metodo }}
+                </span>
+                <span>{{ orden.total | currency }}</span>
+                <button type="button" class="boton-cancelar" (click)="cancelarOrden(orden)">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </button>
+            </div>
+            }
+        </div>
+        }
         }
     </div>
 

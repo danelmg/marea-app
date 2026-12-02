@@ -8,6 +8,7 @@ import { IUsuario } from '../../../login/models/IUsuario';
 import { ICaja } from '../../models/ICaja';
 import { IRetiro } from '../../models/IRetiro';
 import { ICorte } from '../../models/ICorte';
+import { IOrdenCobrada } from '../../models/IOrdenCobrada';
 
 @Component({
   imports: [ReactiveFormsModule, CurrencyPipe, DatePipe, RouterLink],
@@ -49,6 +50,12 @@ export class CajaCorte implements OnInit {
   // retiros del turno
   retiros = signal<IRetiro[]>([]);
 
+  // ordenes cobradas del turno solo las ve el admin
+  ordenesCobradas = signal<IOrdenCobrada[]>([]);
+
+  // mensaje cuando se cancela una orden
+  mensajeExito = signal<string>('');
+
   // resumen del corte, sale despues de cerrar la caja
   corte = signal<ICorte | null>(null);
 
@@ -74,11 +81,13 @@ export class CajaCorte implements OnInit {
       next: (caja) => {
         this.caja.set(caja);
         this.cargarRetiros();
+        this.cargarCobradas();
       },
       error: () => {
         // si da error (404) es que no hay caja abierta
         this.caja.set(null);
         this.retiros.set([]);
+        this.ordenesCobradas.set([]);
       },
     });
   }
@@ -98,6 +107,52 @@ export class CajaCorte implements OnInit {
       },
     });
   }
+
+  // funcion para traer las ordenes cobradas de la caja abierta
+  // solo para el admin porque es el unico que puede cancelarlas
+  cargarCobradas() {
+    const caja = this.caja();
+    if (caja == null || this.usuario()?.rol != 'admin') {
+      return;
+    }
+    this.http.get<IOrdenCobrada[]>(this.urlCaja + '/' + caja.id + '/cobradas').subscribe({
+      next: (ordenes) => {
+        this.ordenesCobradas.set(ordenes);
+      },
+      error: (error) => {
+        console.error('Error al obtener las ordenes cobradas:', error);
+      },
+    });
+  }
+
+  // funcion del boton cancelar de una orden cobrada
+  cancelarOrden(orden: IOrdenCobrada) {
+    // se pide el motivo y es obligatorio
+    const motivo = prompt('¿Por qué se cancela esta orden? (ejemplo: se cobró dos veces)');
+    if (motivo == null || motivo.trim() == '') {
+      return;
+    }
+    if (confirm('¿Seguro que quieres cancelar esta orden? Ya no contará en el corte.') == false) {
+      return;
+    }
+    this.mensajeError.set('');
+    this.mensajeExito.set('');
+    const datos = {
+      usuarioId: this.usuario()?.id,
+      motivo: motivo,
+    };
+    this.http.put(urlApi + '/ordenes/' + orden.id + '/cancelar', datos).subscribe({
+      next: () => {
+        // se avisa y se actualiza la lista
+        this.mensajeExito.set('La orden se canceló y ya no cuenta en el corte');
+        this.cargarCobradas();
+      },
+      error: (error) => {
+        this.mostrarError(error);
+      },
+    });
+  }
+
 
   // funcion del boton abrir caja
   abrirCaja() {
