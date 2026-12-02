@@ -6,6 +6,8 @@ Fue elaborado por Danna Castillo y Dulce Martínez como proyecto final de progra
 
 Se conecta a nuestra API [MareaApi](https://github.com/danelmg/MareaApi).
 
+La app publicada está en https://marea-app-ug.netlify.app
+
 ## Qué usamos
 - Angular 22
 - SCSS para los estilos
